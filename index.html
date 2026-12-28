@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ArcadeZone — Mini Games Collection</title><meta name="description" content="Snake, Flappy, 2048, Memory Match, Tic-Tac-Toe vs AI and Breakout — 6 polished games, zero install.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>"></head>
+<body>
+<header><div class="logo">🕹️ Arcade<span>Zone</span></div><div class="scores" id="topScores"></div></header>
+<main>
+<section class="hero"><h1>Six games.<br><em>One arcade.</em></h1><p>No downloads, no sign-up. Pick a game, beat your high score. Works on phone & desktop.</p></section>
+<nav class="tabs" id="tabs">
+<button data-game="snake" class="active">🐍 Snake</button>
+<button data-game="flappy">🐦 Flappy</button>
+<button data-game="g2048">🔢 2048</button>
+<button data-game="memory">🧠 Memory</button>
+<button data-game="ttt">⭕ Tic-Tac-Toe AI</button>
+<button data-game="breakout">🧱 Breakout</button>
+</nav>
+
+<!-- SNAKE -->
+<section class="game active" id="g-snake">
+<div class="bar-row"><span>Score <b id="snakeScore">0</b></span><span>Best <b id="snakeBest">0</b></span><span class="muted">←↑↓→ / WASD / swipe</span></div>
+<canvas id="snakeCanvas" width="420" height="420"></canvas>
+<div class="row"><button id="snakeBtn" class="primary">▶ Start / Restart</button><select id="snakeSpeed"><option value="160">Chill</option><option value="110" selected>Classic</option><option value="70">Turbo ⚡</option></select></div>
+<p class="hint" id="snakeHint">Press Start, then steer with arrow keys.</p>
+<div class="touch"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div>
+</section>
+
+<!-- FLAPPY -->
+<section class="game" id="g-flappy">
+<div class="bar-row"><span>Score <b id="flapScore">0</b></span><span>Best <b id="flapBest">0</b></span><span class="muted">Space / click / tap</span></div>
+<canvas id="flapCanvas" width="420" height="480"></canvas>
+<div class="row"><button id="flapBtn" class="primary">▶ Start / Restart</button></div>
+<p class="hint" id="flapHint">Click, tap or press Space to flap through the pipes.</p>
+</section>
+
+<!-- 2048 -->
+<section class="game" id="g-g2048">
+<div class="bar-row"><span>Score <b id="gScore">0</b></span><span>Best <b id="gBest">0</b></span><span class="muted">Arrow keys / swipe</span></div>
+<div id="board2048"></div>
+<div class="row"><button id="gNew" class="primary">🆕 New game</button></div>
+<p class="hint">Merge matching tiles to reach <b>2048</b>!</p>
+<div class="touch"><button data-dir="up">↑</button><button data-dir="left">←</button><button data-dir="down">↓</button><button data-dir="right">→</button></div>
+</section>
+
+<!-- MEMORY -->
+<section class="game" id="g-memory">
+<div class="bar-row"><span>Moves <b id="memMoves">0</b></span><span>Matches <b id="memMatch">0</b>/8</span><span>Time <b id="memTime">0:00</b></span></div>
+<div id="memBoard"></div>
+<div class="row"><button id="memNew" class="primary">🆕 Shuffle & play</button><select id="memDiff"><option value="4">Easy · 4×4</option><option value="6" selected>Classic · 6×4</option></select></div>
+<p class="hint" id="memHint">Flip two cards. Match all pairs in as few moves as possible.</p>
+</section>
+
+<!-- TTT -->
+<section class="game" id="g-ttt">
+<div class="bar-row"><span>You <b id="tttYou">0</b></span><span>Draws <b id="tttDraw">0</b></span><span>AI 🤖 <b id="tttAI">0</b></span></div>
+<div id="tttBoard"></div>
+<p class="hint" id="tttMsg">You are ❌ — tap a cell. Good luck beating the AI (minimax — it never loses!)</p>
+<div class="row"><button id="tttNew" class="primary">🆕 New round</button><button id="tttSide" class="ghost">Play as ⭕ (second)</button></div>
+</section>
+
+<!-- BREAKOUT -->
+<section class="game" id="g-breakout">
+<div class="bar-row"><span>Score <b id="brScore">0</b></span><span>Lives <b id="brLives">❤️❤️❤️</b></span><span class="muted">Mouse / ←→ / touch</span></div>
+<canvas id="brCanvas" width="480" height="420"></canvas>
+<div class="row"><button id="brBtn" class="primary">▶ Start / Restart</button></div>
+<p class="hint" id="brHint">Move the paddle, smash every brick.</p>
+</section>
+</main>
+<footer>Made with ❤️ by <a href="https://github.com/iliyasarete" target="_blank">@iliyasarete</a> · ArcadeZone · MIT · High scores saved on your device.</footer>
+<div id="toast"></div>
+<script src="script.js"></script></body></html>
