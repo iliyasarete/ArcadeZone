@@ -1,5 +1,10 @@
 # 🕹️ ArcadeZone — Mini Games Collection
 
+<div align="center">
+<img src="assets/demo.svg" alt="ArcadeZone — animated demo" width="100%"/>
+</div>
+
+
 > Six polished games. One page. Zero install.
 
 **▶ Play now:** enable GitHub Pages on this repo (Settings → Pages → Deploy from branch → `/root`), or just open `index.html`.
